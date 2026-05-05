@@ -8,11 +8,13 @@
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
+                
                 <div class="flex justify-end m-4">
                     <x-primary-button tag="a" href="{{ route('book.create') }}">
                         Add Book
                     </x-primary-button>
                 </div>
+
                 <x-table>
                     <x-slot name="head">
                         <th>Title</th>
@@ -24,6 +26,7 @@
                         <th>Bookshelf</th>
                         <th>Actions</th>
                     </x-slot>
+
                     <x-slot name="body">
                         @foreach ($books as $book)
                             <tr>
@@ -32,16 +35,42 @@
                                 <td>{{ $book->year }}</td>
                                 <td>{{ $book->publisher }}</td>
                                 <td>{{ $book->city }}</td>
-                                <td>{{ $book->cover }}</td>
-                                <td>{{ $book->bookshelf->name}}</td>
+
+                                <!-- COVER -->
                                 <td>
-                                    <x-primary-button>Edit</x-primary-button>
-                                    <x-danger-button>Delete</x-danger-button>
+                                    @if($book->cover)
+                                        <img src="{{ asset('storage/' . $book->cover) }}" width="100">
+                                    @else
+                                        <span>No Image</span>
+                                    @endif
+                                </td>
+
+                                <!-- BOOKSHELF -->
+                                <td>{{ $book->bookshelf->name }}</td>
+
+                                <!-- ACTION -->
+                                <td class="flex gap-2">
+                                    
+                                    <!-- EDIT -->
+                                    <x-primary-button tag="a" href="{{ route('book.edit', $book->id) }}">
+                                        Edit
+                                    </x-primary-button>
+
+                                    <!-- DELETE -->
+                                    <form action="{{ route('book.destroy', $book->id) }}" method="POST">
+                                        @csrf
+                                        @method('DELETE')
+                                        <x-danger-button type="submit" onclick="return confirm('Yakin hapus data ini?')">
+                                            Delete
+                                        </x-danger-button>
+                                    </form>
+
                                 </td>
                             </tr>
                         @endforeach
                     </x-slot>
                 </x-table>
+
             </div>
         </div>
     </div>
